@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-14T04:07:57.205963+00:00",
+  "gpu_csv": "NVIDIA H100 80GB HBM3, 81559 MiB, 68657 MiB, 595.71.05, 116.16 W",
+  "runtime": "vllm==0.19.1",
+  "python": "3.12.3",
+  "torch": "2.10.0+cu128",
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "weights_gib_observed": 27.52,
+  "dtype": "bfloat16",
+  "max_model_len": 16384,
+  "max_num_seqs": 8,
+  "gpu_memory_utilization_limit": 0.85,
+  "prefix_caching": true
+}

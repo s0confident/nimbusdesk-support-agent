@@ -1,0 +1,11 @@
+{
+  "method": "paired case-cluster bootstrap",
+  "resamples": 10000,
+  "seed": 42,
+  "difference_pp": 1.388888888888895,
+  "ci_95_pp": [
+    -2.7777777777777777,
+    5.555555555555555
+  ],
+  "human_reviews": 0
+}

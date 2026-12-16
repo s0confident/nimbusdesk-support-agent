@@ -1,0 +1,69 @@
+name: nimbusdesk-hw3
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_DB: nimbus
+      POSTGRES_PASSWORD: ${ND_DB_PASSWORD:?Запустите через make up}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  domain:
+    build: .
+    command: [uv, run, --frozen, --no-sync, uvicorn, nimbusdesk.domain:factory, --factory, --host, 0.0.0.0, --port, "8001"]
+    environment: &environment
+      ND_DATABASE_URL: ${ND_DATABASE_URL:?}
+      ND_AUTH_TOKENS: ${ND_AUTH_TOKENS:?}
+      ND_DOMAIN_API_KEY: ${ND_DOMAIN_API_KEY:?}
+      ND_EXPERIMENT_TOKEN: ${ND_EXPERIMENT_TOKEN:-}
+      ND_CONFIG: configs/${CONFIG:-baseline}.yaml
+      ND_DOMAIN_URL: http://domain:8001
+      ND_LLM_URL: ${ND_LLM_URL:-http://host.docker.internal:8080/v1}
+      ND_LLM_API_KEY: ${ND_LLM_API_KEY:-}
+      ND_MODEL: ${ND_MODEL:-Qwen/Qwen3-14B}
+      ND_LLM_FLAVOR: ${ND_LLM_FLAVOR:-vllm}
+      ND_OTEL_URL: http://jaeger:4318/v1/traces
+      HF_HOME: /cache/huggingface
+      ND_EMBEDDING_PATH: /models/embeddings
+    volumes:
+      - embeddings:/models/embeddings:ro
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:${ND_DOMAIN_PORT:-8001}:8001"]
+  app:
+    build: .
+    command: [uv, run, --frozen, --no-sync, uvicorn, nimbusdesk.api:factory, --factory, --host, 0.0.0.0, --port, "8000", --workers, "1"]
+    environment: *environment
+    ports: ["127.0.0.1:${ND_PORT:-8000}:8000"]
+    extra_hosts: ["host.docker.internal:${ND_HOST_GATEWAY:-host-gateway}"]
+    volumes:
+      - embeddings:/models/embeddings:ro
+    depends_on:
+      db: {condition: service_healthy}
+      domain: {condition: service_started}
+      jaeger: {condition: service_started}
+  jaeger:
+    image: jaegertracing/all-in-one:1.68.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    user: "0:0"
+    ports: ["127.0.0.1:${ND_JAEGER_PORT:-16686}:16686"]
+    volumes: ["traces:/badger"]
+  assets:
+    image: busybox:1.37.0
+    profiles: [setup]
+    volumes: ["embeddings:/models/embeddings"]
+    command: [tar, -xf, "-", -C, /models/embeddings]
+volumes:
+  postgres:
+  embeddings:
+  traces:

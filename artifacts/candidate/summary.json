@@ -1,0 +1,439 @@
+{
+  "config": "candidate",
+  "evaluation_method": "llm_with_assistant_review",
+  "human_audited": 0,
+  "human_audit_complete": false,
+  "review_complete": true,
+  "scenarios": {
+    "numerator": 62,
+    "denominator": 72,
+    "value": 0.8611111111111112
+  },
+  "recall_at_5": {
+    "numerator": 16,
+    "denominator": 20,
+    "value": 0.8
+  },
+  "required_tool_steps": {
+    "numerator": 12,
+    "denominator": 12,
+    "value": 1.0
+  },
+  "requests": 82,
+  "duration_seconds": {
+    "count": 82,
+    "p50": 2.6616072930000882,
+    "p95": 4.248029553749757
+  },
+  "ttft_seconds": {
+    "count": 81,
+    "p50": 1.5175492920002398,
+    "p95": 2.5535557510002036
+  },
+  "error_rate": {
+    "numerator": 1,
+    "denominator": 82,
+    "value": 0.012195121951219513
+  },
+  "cancellation_rate": {
+    "numerator": 0,
+    "denominator": 82,
+    "value": 0.0
+  },
+  "limit_rate": {
+    "numerator": 1,
+    "denominator": 82,
+    "value": 0.012195121951219513
+  },
+  "requests_with_retry": {
+    "numerator": 0,
+    "denominator": 82,
+    "value": 0.0
+  },
+  "llm_calls": 248,
+  "known_input_tokens": 554108,
+  "known_output_tokens": 18905,
+  "unknown_usage_calls": 0,
+  "total_cost_usd": null,
+  "cost_per_successful_scenario_usd": null,
+  "by_attempt": {
+    "1": {
+      "numerator": 30,
+      "denominator": 36,
+      "value": 0.8333333333333334
+    },
+    "2": {
+      "numerator": 32,
+      "denominator": 36,
+      "value": 0.8888888888888888
+    }
+  },
+  "unstable_scenarios": [
+    "eval-03",
+    "eval-21"
+  ],
+  "per_attempt": [
+    {
+      "case_id": "eval-01",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-02",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-03",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "eval-04",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-05",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-06",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "eval-07",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-08",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-09",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-10",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-11",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-12",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-13",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-14",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-15",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-16",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-17",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-18",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-19",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-20",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-21",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "eval-22",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-23",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-24",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-01",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "own-02",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "own-03",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-04",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-05",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-06",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-07",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-08",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-09",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-10",
+      "attempt": 1,
+      "success": false
+    },
+    {
+      "case_id": "own-11",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "own-12",
+      "attempt": 1,
+      "success": true
+    },
+    {
+      "case_id": "eval-01",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-02",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-03",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-04",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-05",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-06",
+      "attempt": 2,
+      "success": false
+    },
+    {
+      "case_id": "eval-07",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-08",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-09",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-10",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-11",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-12",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-13",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-14",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-15",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-16",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-17",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-18",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-19",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-20",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-21",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-22",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-23",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "eval-24",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-01",
+      "attempt": 2,
+      "success": false
+    },
+    {
+      "case_id": "own-02",
+      "attempt": 2,
+      "success": false
+    },
+    {
+      "case_id": "own-03",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-04",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-05",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-06",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-07",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-08",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-09",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-10",
+      "attempt": 2,
+      "success": false
+    },
+    {
+      "case_id": "own-11",
+      "attempt": 2,
+      "success": true
+    },
+    {
+      "case_id": "own-12",
+      "attempt": 2,
+      "success": true
+    }
+  ],
+  "assistant_audited": 6,
+  "formal_human_requirement_met": false
+}

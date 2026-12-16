@@ -1,0 +1,100 @@
+{
+  "eval-baseline-3bc9970dbf32": {
+    "observed_chunks": 175,
+    "stale_chunks": [],
+    "access_violations": [],
+    "question_recall_at_5": {
+      "hits": 16,
+      "total": 20
+    },
+    "document_recall_at_5": {
+      "hits": 18,
+      "total": 24
+    },
+    "misses": [
+      {
+        "case": "eval-06-1.json",
+        "step": 0,
+        "missing": [
+          "linux_client"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "eval-06-2.json",
+        "step": 0,
+        "missing": [
+          "linux_client"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "own-10-1.json",
+        "step": 0,
+        "missing": [
+          "storage_quota",
+          "upload_limits"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "own-10-2.json",
+        "step": 0,
+        "missing": [
+          "storage_quota",
+          "upload_limits"
+        ],
+        "first_top_5": []
+      }
+    ]
+  },
+  "eval-candidate-5d438bbddcfb": {
+    "observed_chunks": 180,
+    "stale_chunks": [],
+    "access_violations": [],
+    "question_recall_at_5": {
+      "hits": 16,
+      "total": 20
+    },
+    "document_recall_at_5": {
+      "hits": 18,
+      "total": 24
+    },
+    "misses": [
+      {
+        "case": "eval-06-1.json",
+        "step": 0,
+        "missing": [
+          "linux_client"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "eval-06-2.json",
+        "step": 0,
+        "missing": [
+          "linux_client"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "own-10-1.json",
+        "step": 0,
+        "missing": [
+          "storage_quota",
+          "upload_limits"
+        ],
+        "first_top_5": []
+      },
+      {
+        "case": "own-10-2.json",
+        "step": 0,
+        "missing": [
+          "storage_quota",
+          "upload_limits"
+        ],
+        "first_top_5": []
+      }
+    ]
+  }
+}

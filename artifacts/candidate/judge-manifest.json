@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "prompt": "judge-v1",
+  "prompt_sha256": "f1f5c10ba91652d8007a2a2769ca68f6fb267d0acdef1cf31843cd9692f67212",
+  "evaluation": "LLM",
+  "records": 72,
+  "human_review_required": 12,
+  "total_input_tokens": 363406,
+  "total_output_tokens": 10766,
+  "unknown_usage_calls": 0
+}

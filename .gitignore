@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.runtime/
+.runtime_known_hosts
+.env
+.env.*
+.idea/
+results/*
+!results/.gitkeep
+*.sqlite*
+*.pyc

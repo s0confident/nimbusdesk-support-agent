@@ -1,0 +1,10 @@
+{
+  "samples": 1217,
+  "interval_seconds": 1,
+  "start_utc": "2026-12-14T04:14:46.921000+00:00",
+  "end_utc": "2026-12-14T04:35:03.166000+00:00",
+  "max_memory_mib": 70837.0,
+  "max_power_watts": 560.76,
+  "mean_gpu_utilization_percent": 52.8898931799507,
+  "scope": "Часть candidate eval, судьи обеих версий и нагрузка обеих версий; включает интервалы ожидания."
+}

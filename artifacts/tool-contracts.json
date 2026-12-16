@@ -1,0 +1,599 @@
+{
+  "version": "tool-contracts-v1",
+  "llm_visible": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_knowledge",
+        "description": "Найти действующие доступные документы и правила организации.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "SearchArgs",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_account",
+        "description": "Получить фактический тариф, регион и квоту своей организации.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "title": "EmptyArgs",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_service_status",
+        "description": "Получить текущий статус сервиса. Сначала обязательно вызови get_account в текущем запросе для актуального региона.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "enum": [
+                "upload",
+                "auth",
+                "search"
+              ],
+              "title": "Service Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "service_id"
+          ],
+          "title": "StatusArgs",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_ticket",
+        "description": "Прочитать доступное пользователю обращение.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "ticket_id": {
+              "pattern": "^T[a-zA-Z0-9-]{1,64}$",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket_id"
+          ],
+          "title": "TicketArgs",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "propose_ticket",
+        "description": "Подготовить новое предложение обращения или заменить прежнее. Не отправляет.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "enum": [
+                "upload",
+                "auth",
+                "search"
+              ],
+              "title": "Service Id",
+              "type": "string"
+            },
+            "subject": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Subject",
+              "type": "string"
+            },
+            "description": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Description",
+              "type": "string"
+            },
+            "priority": {
+              "default": "P3",
+              "enum": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "title": "Priority",
+              "type": "string"
+            }
+          },
+          "required": [
+            "service_id",
+            "subject",
+            "description"
+          ],
+          "title": "TicketContent",
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "result_schemas": {
+    "get_account": {
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "plan": {
+          "enum": [
+            "Starter",
+            "Team",
+            "Business"
+          ],
+          "title": "Plan",
+          "type": "string"
+        },
+        "region": {
+          "enum": [
+            "eu",
+            "us"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "storage_used_gib": {
+          "title": "Storage Used Gib",
+          "type": "number"
+        },
+        "storage_limit_gib": {
+          "title": "Storage Limit Gib",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "name",
+        "plan",
+        "region",
+        "storage_used_gib",
+        "storage_limit_gib"
+      ],
+      "title": "AccountResult",
+      "type": "object"
+    },
+    "get_service_status": {
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ],
+          "title": "Service Id",
+          "type": "string"
+        },
+        "region": {
+          "enum": [
+            "eu",
+            "us"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "operational",
+            "degraded",
+            "outage"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "incident_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incident Id"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_id",
+        "region",
+        "status",
+        "incident_id",
+        "description"
+      ],
+      "title": "StatusResult",
+      "type": "object"
+    },
+    "get_ticket": {
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ],
+          "title": "Service Id",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "priority": {
+          "default": "P3",
+          "enum": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "ticket_id": {
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "in_progress",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_id",
+        "subject",
+        "description",
+        "ticket_id",
+        "user_id",
+        "tenant_id",
+        "status"
+      ],
+      "title": "TicketResult",
+      "type": "object"
+    },
+    "propose_ticket": {
+      "$defs": {
+        "TicketContent": {
+          "additionalProperties": false,
+          "properties": {
+            "service_id": {
+              "enum": [
+                "upload",
+                "auth",
+                "search"
+              ],
+              "title": "Service Id",
+              "type": "string"
+            },
+            "subject": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Subject",
+              "type": "string"
+            },
+            "description": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Description",
+              "type": "string"
+            },
+            "priority": {
+              "default": "P3",
+              "enum": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "title": "Priority",
+              "type": "string"
+            }
+          },
+          "required": [
+            "service_id",
+            "subject",
+            "description"
+          ],
+          "title": "TicketContent",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "content": {
+          "$ref": "#/$defs/TicketContent"
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "confirming",
+            "done",
+            "superseded"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "ticket_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ticket Id"
+        },
+        "confirmation": {
+          "title": "Confirmation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "content",
+        "content_hash",
+        "state",
+        "ticket_id",
+        "confirmation"
+      ],
+      "title": "ProposalResult",
+      "type": "object"
+    }
+  },
+  "search_result_schema": {
+    "$defs": {
+      "ChunkResult": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "public",
+              "tenant",
+              "operator"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "source_kind": {
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "dense_score": {
+            "title": "Dense Score",
+            "type": "number"
+          },
+          "bm25_score": {
+            "title": "Bm25 Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "document_id",
+          "version",
+          "chunk_id",
+          "offset",
+          "text",
+          "title",
+          "scope",
+          "source_kind",
+          "score",
+          "dense_score",
+          "bm25_score"
+        ],
+        "title": "ChunkResult",
+        "type": "object"
+      }
+    },
+    "items": {
+      "$ref": "#/$defs/ChunkResult"
+    },
+    "type": "array"
+  },
+  "server_only_create_ticket": {
+    "arguments": {
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ],
+          "title": "Service Id",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "priority": {
+          "default": "P3",
+          "enum": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_id",
+        "subject",
+        "description"
+      ],
+      "title": "TicketContent",
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ],
+          "title": "Service Id",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "priority": {
+          "default": "P3",
+          "enum": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "ticket_id": {
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "in_progress",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_id",
+        "subject",
+        "description",
+        "ticket_id",
+        "user_id",
+        "tenant_id",
+        "status"
+      ],
+      "title": "TicketResult",
+      "type": "object"
+    },
+    "authorization": "Подтверждение immutable proposal и серверный ключ."
+  }
+}

@@ -1,0 +1,9 @@
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test pytest -q
+...................................                                      [100%]
+35 passed in 3.77s
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test ruff check .
+All checks passed!
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test ruff format --check .
+32 files already formatted
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen python -m scripts.release
+Офлайн-контракты конфигураций согласованы. Выпуск требует реальных прогонов и ручных оценок.

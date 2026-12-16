@@ -1,0 +1,40 @@
+[project]
+name = "nimbusdesk-support-agent"
+version = "0.1.0"
+description = "Учебный агент поддержки NimbusDesk"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "anyio==4.16.0",
+  "fastapi==0.115.12", "uvicorn==0.34.2", "httpx==0.28.1",
+  "sqlalchemy[asyncio]==2.0.40", "asyncpg==0.30.0", "pgvector==0.4.1",
+  "pydantic==2.11.4", "PyYAML==6.0.2", "numpy==2.2.5",
+  "opentelemetry-sdk==1.32.1", "opentelemetry-exporter-otlp-proto-http==1.32.1",
+  "prometheus-client==0.21.1", "typer==0.15.3", "snowballstemmer==2.2.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers==3.4.1", "torch==2.6.0"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[dependency-groups]
+test = ["pytest==8.3.5", "pytest-asyncio==0.26.0", "aiosqlite==0.21.0", "ruff==0.11.8"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["E501", "B008"]

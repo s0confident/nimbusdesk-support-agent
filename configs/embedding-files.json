@@ -1,0 +1,66 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "files": [
+    {
+      "rfilename": "1_Pooling/config.json",
+      "blobId": "acbd4014202bf4dbc6c03229bcbeef7c4feafb58",
+      "size": 200
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68",
+      "size": 655
+    },
+    {
+      "rfilename": "model.safetensors",
+      "blobId": "fe4cbb2a14318b79019748874f6ca4a61a02c6f6",
+      "size": 470641600,
+      "lfs": {
+        "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "size": 470641600,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "modules.json",
+      "blobId": "ac2039abdf6ff023b27c919bb9675cfe378cb10f",
+      "size": 387
+    },
+    {
+      "rfilename": "sentence_bert_config.json",
+      "blobId": "4eca68d85ecd3034cf4174d8a4033a75344ea62d",
+      "size": 57
+    },
+    {
+      "rfilename": "sentencepiece.bpe.model",
+      "blobId": "7a3f40a75f870bc1f21700cd414dc2acc431583c",
+      "size": 5069051,
+      "lfs": {
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "size": 5069051,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b",
+      "size": 167
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "c9b2fea3119ca8886380e5f47bffc5ea7a6e0ffa",
+      "size": 17082730,
+      "lfs": {
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "size": 17082730,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "059214673d9d6d2ee319411e2ffec8c024b816d5",
+      "size": 443
+    }
+  ]
+}

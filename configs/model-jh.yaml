@@ -1,0 +1,11 @@
+model: Qwen/Qwen3-14B
+revision: 40c069824f4251a91eefaf281ebe4c544efd3e18
+runtime: vllm==0.19.1
+dtype: bfloat16
+max_model_len: 16384
+max_num_seqs: 8
+gpu_memory_utilization: 0.85
+tool_call_parser: hermes
+hardware: NVIDIA H100 80GB HBM3
+embedding_model: intfloat/multilingual-e5-small
+embedding_revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3

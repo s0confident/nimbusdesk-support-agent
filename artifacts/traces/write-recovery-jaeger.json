@@ -1,0 +1,310 @@
+{
+  "data": [
+    {
+      "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+      "spans": [
+        {
+          "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+          "spanID": "8145cb1a079b5423",
+          "operationName": "confirmation.request",
+          "references": [],
+          "startTime": 1797221348463301,
+          "duration": 5278449,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1797221348465624,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "confirmation"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"proposal_id\": \"10a10a15-b628-4ee1-95dc-279162b8d7f7\", \"content\": {\"service_id\": \"search\", \"subject\": \"Поиск не находит мой файл\", \"description\": \"Поиск не находит мой файл, помогите проверить.\", \"priority\": \"P3\"}}"
+                }
+              ]
+            },
+            {
+              "timestamp": 1797221353737782,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "request.finish"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"state\": \"completed\", \"measurements\": {\"ttft_seconds\": null, \"llm_calls\": 0, \"tool_calls\": 0, \"retries\": 1, \"input_tokens\": 0, \"output_tokens\": 0, \"tokens_unknown_calls\": 0, \"cost_usd\": null, \"cost_unavailable_reason\": \"Тариф не задан\", \"duration_seconds\": 5.274473294000018}}"
+                }
+              ]
+            }
+          ],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+          "spanID": "d058d10454a1e132",
+          "operationName": "http_tool",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+              "spanID": "8145cb1a079b5423"
+            }
+          ],
+          "startTime": 1797221348465675,
+          "duration": 5013013,
+          "tags": [
+            {
+              "key": "attempt",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "otel.status_description",
+              "type": "string",
+              "value": "ReadTimeout: "
+            },
+            {
+              "key": "path",
+              "type": "string",
+              "value": "/tickets"
+            },
+            {
+              "key": "request.id",
+              "type": "string",
+              "value": "c5c3d294-d7cb-4329-9d0c-1acabda6cff8"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1797221348465698,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "http_tool.start"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"method\": \"POST\", \"path\": \"/tickets\", \"attempt\": 0}"
+                }
+              ]
+            },
+            {
+              "timestamp": 1797221353473230,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "http_tool.error"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"error_type\": \"ReadTimeout\"}"
+                }
+              ]
+            },
+            {
+              "timestamp": 1797221353473315,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "http_tool.end"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"duration_seconds\": 5.007621751999977}"
+                }
+              ]
+            },
+            {
+              "timestamp": 1797221353478631,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "exception"
+                },
+                {
+                  "key": "exception.escaped",
+                  "type": "string",
+                  "value": "False"
+                },
+                {
+                  "key": "exception.message",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "key": "exception.stacktrace",
+                  "type": "string",
+                  "value": "Traceback (most recent call last):\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_transports/default.py\", line 101, in map_httpcore_exceptions\n    yield\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_transports/default.py\", line 394, in handle_async_request\n    resp = await self._pool.handle_async_request(req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py\", line 256, in handle_async_request\n    raise exc from None\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/connection_pool.py\", line 236, in handle_async_request\n    response = await connection.handle_async_request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/connection.py\", line 103, in handle_async_request\n    return await self._connection.handle_async_request(request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/http11.py\", line 136, in handle_async_request\n    raise exc\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/http11.py\", line 106, in handle_async_request\n    ) = await self._receive_response_headers(**kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/http11.py\", line 177, in _receive_response_headers\n    event = await self._receive_event(timeout=timeout)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_async/http11.py\", line 217, in _receive_event\n    data = await self._network_stream.read(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_backends/anyio.py\", line 32, in read\n    with map_exceptions(exc_map):\n  File \"/usr/local/lib/python3.11/contextlib.py\", line 158, in __exit__\n    self.gen.throw(typ, value, traceback)\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpcore/_exceptions.py\", line 14, in map_exceptions\n    raise to_exc(exc) from exc\nhttpcore.ReadTimeout\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/opentelemetry/trace/__init__.py\", line 587, in use_span\n    yield span\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1105, in start_as_current_span\n    yield span\n  File \"/srv/nimbusdesk/nimbusdesk/telemetry.py\", line 122, in span\n    yield\n  File \"/srv/nimbusdesk/nimbusdesk/http_tools.py\", line 42, in call\n    response = await self.client.request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_client.py\", line 1540, in request\n    return await self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_client.py\", line 1629, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_client.py\", line 1657, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_client.py\", line 1694, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_client.py\", line 1730, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_transports/default.py\", line 393, in handle_async_request\n    with map_httpcore_exceptions():\n  File \"/usr/local/lib/python3.11/contextlib.py\", line 158, in __exit__\n    self.gen.throw(typ, value, traceback)\n  File \"/srv/nimbusdesk/.venv/lib/python3.11/site-packages/httpx/_transports/default.py\", line 118, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadTimeout\n"
+                },
+                {
+                  "key": "exception.type",
+                  "type": "string",
+                  "value": "httpx.ReadTimeout"
+                }
+              ]
+            }
+          ],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+          "spanID": "ad160bc6728a9185",
+          "operationName": "http_tool",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "2f30f89f0e297bb6fdfc19babc47134e",
+              "spanID": "8145cb1a079b5423"
+            }
+          ],
+          "startTime": 1797221353730679,
+          "duration": 7001,
+          "tags": [
+            {
+              "key": "attempt",
+              "type": "int64",
+              "value": 1
+            },
+            {
+              "key": "method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "path",
+              "type": "string",
+              "value": "/tickets"
+            },
+            {
+              "key": "request.id",
+              "type": "string",
+              "value": "c5c3d294-d7cb-4329-9d0c-1acabda6cff8"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1797221353730769,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "http_tool.start"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"method\": \"POST\", \"path\": \"/tickets\", \"attempt\": 1}"
+                }
+              ]
+            },
+            {
+              "timestamp": 1797221353737671,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "http_tool.end"
+                },
+                {
+                  "key": "data.json",
+                  "type": "string",
+                  "value": "{\"duration_seconds\": 0.007173624999722961}"
+                }
+              ]
+            }
+          ],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "nimbusdesk-agent",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.32.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

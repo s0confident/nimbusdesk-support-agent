@@ -1,0 +1,10 @@
+{
+  "app": "ok",
+  "config": "baseline-v1",
+  "llm": "reachable_models_endpoint",
+  "database": "ok",
+  "embeddings": "ok",
+  "vector_store": "ok",
+  "domain": "ok",
+  "traces": "ok"
+}

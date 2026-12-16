@@ -1,0 +1,8 @@
+{
+  "config": "baseline",
+  "cases": "data/cases_eval.jsonl",
+  "attempts": 2,
+  "cases_count": 36,
+  "semantic_evaluation": "manual",
+  "status": "requires_review"
+}
