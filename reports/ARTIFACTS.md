@@ -14,7 +14,7 @@
 | [artifacts/load-candidate-c4](../artifacts/load-candidate-c4/) | Исходный запуск `load-candidate-c4-da24d3771a38` |
 | [artifacts/load-candidate-c8](../artifacts/load-candidate-c8/) | Исходный запуск `load-candidate-c8-9184b6819233` |
 
-В baseline/candidate: 72 файла попыток, первичные и исправленные автоматические оценки, входы судьи, usage, вторичное ревью и сводки. Human-audit сохранён незаполненным.
+В baseline/candidate: 72 файла попыток, первичные и исправленные автоматические оценки, входы судьи, usage, вторичное ревью и сводки. Human-audit содержит по шесть проверок автора. Полный разбор — [HUMAN_REVIEW.md](HUMAN_REVIEW.md), отдельные подтверждения — [human-review-log.json](human-review-log.json).
 
 В load: raw.jsonl (30), warmup.json (6), summary.json. В traces: четыре экспорта приложения и четыре экспорта Jaeger.
 

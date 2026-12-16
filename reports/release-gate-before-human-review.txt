@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 118, in <module>
+    main()
+  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 85, in main
+    baseline, candidate = evaluate(args.baseline), evaluate(args.candidate)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 14, in evaluate
+    reviews, method, audited = load_reviews(folder)
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/reviews.py", line 39, in load_reviews
+    raise ValueError("Нужны минимум шесть ручных проверок каждой версии, суммарно не менее 12")
+ValueError: Нужны минимум шесть ручных проверок каждой версии, суммарно не менее 12

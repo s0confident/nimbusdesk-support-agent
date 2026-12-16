@@ -1,0 +1,18 @@
+$ make gate
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test pytest -q
+........................................                                 [100%]
+40 passed in 3.97s
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test ruff check .
+All checks passed!
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen --group test ruff format --check .
+39 files already formatted
+uv --cache-dir /tmp/nimbusdesk-uv-cache run --frozen python -m scripts.release
+Офлайн-контракты конфигураций согласованы. Выпуск требует реальных прогонов и ручных оценок.
+
+
+exit_code=0
+$ uv run --frozen --cache-dir /private/tmp/nimbusdesk-uv-cache python -c import nimbusdesk; import nimbusdesk.api; print("clean import OK")
+clean import OK
+
+
+exit_code=0

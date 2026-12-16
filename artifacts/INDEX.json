@@ -19,6 +19,9 @@
   "load_warmup_requests": 36,
   "primary_judgments": 144,
   "assistant_second_reviews": 12,
-  "human_reviews": 0,
-  "live_configuration": "baseline-v1"
+  "human_reviews": 12,
+  "live_configuration": "baseline-v1",
+  "human_review_method": "guided_human_review_in_chat",
+  "human_review_completed_at": "2026-12-16T20:35:48.281930+00:00",
+  "human_review_log": "../reports/human-review-log.json"
 }

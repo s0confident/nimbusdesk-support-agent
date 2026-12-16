@@ -1,14 +1,22 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 118, in <module>
-    main()
-  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 85, in main
-    baseline, candidate = evaluate(args.baseline), evaluate(args.candidate)
-                          ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/release.py", line 14, in evaluate
-    reviews, method, audited = load_reviews(folder)
-                               ^^^^^^^^^^^^^^^^^^^^
-  File "/private/tmp/nimbusdesk-support-agent.5rI7T4/scripts/reviews.py", line 39, in load_reviews
-    raise ValueError("Нужны минимум шесть ручных проверок каждой версии, суммарно не менее 12")
-ValueError: Нужны минимум шесть ручных проверок каждой версии, суммарно не менее 12
+$ uv run --frozen --cache-dir /private/tmp/nimbusdesk-uv-cache python -m scripts.release --baseline artifacts/baseline --candidate artifacts/candidate --load artifacts/load-candidate-c1 artifacts/load-candidate-c4 artifacts/load-candidate-c8
+{
+  "decision": "release_candidate",
+  "baseline": {
+    "success_rate": 0.8472222222222222,
+    "recall_at_5": 0.8,
+    "p95_seconds": 4.292778675549903,
+    "tokens_per_request": 6850.195121951219,
+    "evaluation_method": "llm_with_human_audit",
+    "human_audited": 6
+  },
+  "candidate": {
+    "success_rate": 0.8611111111111112,
+    "recall_at_5": 0.8,
+    "p95_seconds": 4.248029553749757,
+    "tokens_per_request": 6987.963414634146,
+    "evaluation_method": "llm_with_human_audit",
+    "human_audited": 6
+  }
+}
+
+exit_code=0

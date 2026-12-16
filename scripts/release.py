@@ -35,7 +35,7 @@ def evaluate(folder: Path) -> dict:
             raise ValueError("Нарушены функциональные инварианты или отсутствуют доказательства")
         for step in result["steps"]:
             if "checks" in step:
-                if not step["checks"]["required_tools"]:
+                if not all(value for key, value in step["checks"].items() if key != "recall_at_5_question"):
                     row["scenario_success"] = False
                 hit = step["checks"]["recall_at_5_question"]
                 if hit is not None:

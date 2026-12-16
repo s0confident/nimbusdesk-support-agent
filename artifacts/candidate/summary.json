@@ -1,8 +1,8 @@
 {
   "config": "candidate",
-  "evaluation_method": "llm_with_assistant_review",
-  "human_audited": 0,
-  "human_audit_complete": false,
+  "evaluation_method": "llm_with_human_audit",
+  "human_audited": 6,
+  "human_audit_complete": true,
   "review_complete": true,
   "scenarios": {
     "numerator": 62,
@@ -435,5 +435,5 @@
     }
   ],
   "assistant_audited": 6,
-  "formal_human_requirement_met": false
+  "formal_human_requirement_met": true
 }
